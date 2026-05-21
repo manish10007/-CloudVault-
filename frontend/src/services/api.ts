@@ -1,7 +1,7 @@
 import axios from 'axios';
 import type { User, Node, FileItem, DashboardStats, ActivityLog, Chunk } from '../types';
 
-const API_BASE = `http://${window.location.hostname}:8000`;
+const API_BASE = import.meta.env.VITE_API_BASE_URL || `http://${window.location.hostname}:8000`;
 
 const api = axios.create({
   baseURL: API_BASE,
