@@ -1,0 +1,42 @@
+# Virtual environment
+backend/venv/
+backend/.venv/
+venv/
+.venv/
+ENV/
+
+# Python cache & compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+backend/app/__pycache__/
+backend/app/models/__pycache__/
+backend/app/routers/__pycache__/
+backend/app/schemas/__pycache__/
+backend/app/services/__pycache__/
+
+# Local SQLite Database
+backend/cloudvault.db
+backend/cloudvault.db-journal
+backend/cloudvault.db-wal
+backend/cloudvault.db-shm
+
+# Simulated Storage Nodes
+storage/
+storage/**
+
+# Node dependencies & build files
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+.eslintcache
+
+# Environment configurations
+.env
+backend/.env
+frontend/.env
+
+# OS generated files
+.DS_Store
+Thumbs.db
