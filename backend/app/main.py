@@ -61,7 +61,9 @@ def initialize_nodes():
     try:
         existing = db.query(Node).count()
         if existing == 0:
-            base_storage = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "..", "storage")
+            base_storage = os.getenv("STORAGE_BASE_DIR")
+            if not base_storage:
+                base_storage = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "..", "storage")
             
             nodes_config = [
                 {"name": "node1", "path": os.path.abspath(os.path.join(base_storage, "node1")), "capacity_mb": 1024},

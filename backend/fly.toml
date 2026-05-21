@@ -1,0 +1,23 @@
+# fly.toml app configuration file
+
+app = "" # Will be configured during 'fly launch'
+primary_region = "ams" # Can be updated to your closest region during setup
+
+[build]
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+[[mounts]]
+  source = "cloudvault_data"
+  destination = "/data"
+
+[env]
+  DATABASE_URL = "sqlite:////data/cloudvault.db"
+  STORAGE_BASE_DIR = "/data/storage"
